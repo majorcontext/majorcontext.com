@@ -146,7 +146,7 @@ See `docs/style-guide.md` for complete guidelines. Key principles:
 - `accent` resolves per product via `data-product` (set on `<html>` by `BaseLayout`'s `productId`, or on any element): `sky` Moat (site default), `amber` Keep, `emerald` Gatekeeper, `violet` Harness
 - Code blocks: `stone-900` background in both themes
 
-**Homepage** lists `projects` from `src/lib/products.ts`, which is separate from `products` because it includes projects with no docs on this site (Harness until its docs exist, Bailey while private). Only `products` drives `fetch-docs` and `llms.txt`.
+**Homepage** lists `projects` from `src/lib/products.ts`, which is separate from `products` because it includes projects with no docs on this site (Harness, Dungeon, Motte and Ward until their docs exist, Bailey while private). Only `products` drives `fetch-docs` and `llms.txt`.
 
 **Sidebar numbers** appear only for `getting-started` (assigned by position); other sections are unnumbered.
 
