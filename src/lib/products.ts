@@ -82,11 +82,29 @@ export const projects: Project[] = [
     summary: 'Run coding agents in persistent cloud environments',
   },
   {
+    id: 'dungeon',
+    name: 'Dungeon',
+    summary: 'Run untrusted code in sandboxes on Kubernetes',
+    githubUrl: 'https://github.com/majorcontext/dungeon',
+  },
+  {
     id: 'gatekeeper',
     name: 'Gatekeeper',
     summary: 'Let agents call APIs without seeing your keys',
     docsHref: '/gatekeeper',
     githubUrl: products.gatekeeper.githubUrl,
+  },
+  {
+    id: 'motte',
+    name: 'Motte',
+    summary: 'Version control and virtual workspaces for coding agents, built on jj',
+    githubUrl: 'https://github.com/majorcontext/motte',
+  },
+  {
+    id: 'ward',
+    name: 'Ward',
+    summary: 'Review, merge queue and CI on top of motte',
+    githubUrl: 'https://github.com/majorcontext/ward',
   },
 ];
 
