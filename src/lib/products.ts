@@ -59,7 +59,7 @@ export const projects: Project[] = [
   {
     id: 'harness',
     name: 'Harness',
-    summary: 'A fast, extensible, composable agent harness in Go',
+    summary: 'A fast, extensible, composable agent harness',
     githubUrl: 'https://github.com/majorcontext/harness',
   },
   {
