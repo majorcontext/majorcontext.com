@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { goRedirectModules, goGithubOrg } from '../../lib/go-modules';
+
+export function getStaticPaths() {
+  return goRedirectModules.map((module) => ({ params: { module } }));
+}
+
+const { module } = Astro.params;
+const repo = `${goGithubOrg}/${module}`;
+---
+
+<BaseLayout title={module ?? ''} description={`Source for ${module}`}>
+  <meta slot="head" http-equiv="refresh" content={`0; url=${repo}`} />
+  <meta slot="head" name="robots" content="noindex" />
+  <main class="mx-auto max-w-3xl px-6 py-24">
+    <p>Redirecting to <a class="text-accent underline" href={repo}>{repo}</a>.</p>
+  </main>
+</BaseLayout>

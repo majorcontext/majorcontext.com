@@ -50,6 +50,8 @@ const organizationSchema = {
   "url": siteUrl,
   "logo": `${siteUrl}/logo.svg`
 };
+import { goVanityMeta } from '../lib/go-modules';
+const goMeta = goVanityMeta(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -88,6 +90,11 @@ const organizationSchema = {
     <meta name="language" content="English" />
 
     <title>{documentTitle}</title>
+
+    <!-- Go vanity imports -->
+    {goMeta && <meta name="go-import" content={goMeta.importContent} />}
+    {goMeta && <meta name="go-source" content={goMeta.sourceContent} />}
+    <slot name="head" />
 
     <!-- Structured Data / JSON-LD -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

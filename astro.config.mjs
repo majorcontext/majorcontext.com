@@ -5,6 +5,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import rehypeExternalLinks from 'rehype-external-links';
 import remarkAlert from 'remark-github-blockquote-alert';
+import { goRedirectModules as goRedirectPages } from './src/lib/go-modules.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -16,6 +17,7 @@ export default defineConfig({
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date(),
+      filter: (page) => !goRedirectPages.some((name) => new URL(page).pathname === `/${name}/`),
     })
   ],
   markdown: {
