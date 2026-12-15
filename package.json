@@ -24,7 +24,7 @@
     "@astrojs/sitemap": "^3.7.0",
     "@astrojs/tailwind": "^5.1.4",
     "@vercel/og": "^0.8.6",
-    "astro": "^5.16.15",
+    "astro": "^7.4.7",
     "astro-og-canvas": "^0.10.0",
     "rehype-external-links": "^3.0.0",
     "remark-github-blockquote-alert": "^2.0.1",
