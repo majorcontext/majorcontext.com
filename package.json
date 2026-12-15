@@ -42,5 +42,11 @@
     "eslint-plugin-astro": "^1.5.0",
     "tsx": "^4.19.2",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.5"
+    },
+    "tmp": "^0.2.6"
   }
 }
