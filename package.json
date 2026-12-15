@@ -47,9 +47,6 @@
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^6.1.5"
     },
-    "yaml-language-server": {
-      "yaml": "^2.8.3"
-    },
     "tmp": "^0.2.6"
   }
 }
