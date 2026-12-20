@@ -38,7 +38,7 @@ export const GET: APIRoute = async () => {
 
     for (let i = 0; i < categoryDocs.length; i++) {
       lines.push(`### ${categoryDocs[i].data.title}`, '');
-      lines.push(formatBody(categoryDocs[i].body), '');
+      lines.push(formatBody(categoryDocs[i].body ?? ''), '');
       if (i < categoryDocs.length - 1) lines.push('---', '');
     }
     lines.push('');
@@ -50,7 +50,7 @@ export const GET: APIRoute = async () => {
     const categoryDocs = grouped.get(category) ?? [];
     for (let i = 0; i < categoryDocs.length; i++) {
       lines.push(`### ${categoryDocs[i].data.title}`, '');
-      lines.push(formatBody(categoryDocs[i].body), '');
+      lines.push(formatBody(categoryDocs[i].body ?? ''), '');
       if (i < categoryDocs.length - 1) lines.push('---', '');
     }
   }

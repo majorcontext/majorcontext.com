@@ -1,8 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { unified } from '@astrojs/markdown-remark';
 import rehypeExternalLinks from 'rehype-external-links';
 import remarkAlert from 'remark-github-blockquote-alert';
 
@@ -10,7 +10,6 @@ import remarkAlert from 'remark-github-blockquote-alert';
 export default defineConfig({
   site: 'https://majorcontext.com',
   integrations: [
-    tailwind(),
     mdx(),
     sitemap({
       changefreq: 'weekly',
@@ -19,10 +18,12 @@ export default defineConfig({
     })
   ],
   markdown: {
-    remarkPlugins: [remarkAlert],
-    rehypePlugins: [
-      [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }]
-    ],
+    processor: unified({
+      remarkPlugins: [remarkAlert],
+      rehypePlugins: [
+        [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }]
+      ],
+    }),
     shikiConfig: {
       theme: 'github-dark-dimmed',
       transformers: [
@@ -42,4 +43,10 @@ export default defineConfig({
     },
   },
   output: 'static',
+  compressHTML: true,
+  vite: {
+    build: {
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
+  },
 });
