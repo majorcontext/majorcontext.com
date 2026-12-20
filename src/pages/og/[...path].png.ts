@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { ImageResponse } from '@vercel/og';
+
+const notoSans = readFileSync('src/assets/fonts/noto-sans-v27-latin-regular.ttf');
 
 interface Props {
   title: string;
@@ -129,6 +132,7 @@ export const GET: APIRoute = async ({ props, params }) => {
       style: {
         height: '100%',
         width: '100%',
+        boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-start',
@@ -136,6 +140,7 @@ export const GET: APIRoute = async ({ props, params }) => {
         backgroundImage: 'radial-gradient(circle at bottom right, #e0f2fe 0%, #f5f5f4 50%)',
         padding: 60,
         fontFamily: 'Inter',
+        fontSynthesis: 'none',
       },
       children: [
         {
@@ -216,5 +221,6 @@ export const GET: APIRoute = async ({ props, params }) => {
   return new ImageResponse(html, {
     width: 1200,
     height: 630,
+    fonts: [{ name: 'sans serif', data: notoSans, weight: 700, style: 'normal' }],
   });
 };

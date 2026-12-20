@@ -64,13 +64,13 @@ bun run validate:links   # Check for broken internal/external links
 The site is architected to host documentation for multiple products:
 
 - **Product registry**: `src/lib/products.ts` defines all products with their GitHub repos and doc paths
-- **Content collections**: Each product gets its own collection in `src/content/config.ts`
+- **Content collections**: Each product gets its own collection in `src/content.config.ts`
 - **Dynamic routing**: Pages use `[category]/[slug]` pattern to support any product structure
 - **Navigation config**: `src/config/navigation.ts` builds sidebar structure per product (`buildNavigation(docs, productId)`), shared across Moat, Keep, and Gatekeeper
 
 To add a new product:
 1. Add entry to `src/lib/products.ts`
-2. Add collection to `src/content/config.ts`
+2. Add collection to `src/content.config.ts`
 3. Create navigation config in `src/config/navigation.ts`
 4. Run `bun run fetch:docs` to sync content
 
@@ -156,7 +156,7 @@ See `docs/style-guide.md` for complete guidelines. Key principles:
 
 ## Development Patterns
 
-**Content Collections**: Always use Astro's content collections (`getCollection()`) for markdown. Define schemas in `src/content/config.ts` with Zod validation.
+**Content Collections**: Always use Astro's content collections (`getCollection()`) for markdown. Define schemas in `src/content.config.ts` with Zod validation.
 
 **Static Generation**: Use `getStaticPaths()` for dynamic routes. Site is fully static (SSG), no SSR.
 

@@ -1,4 +1,13 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const docsLoader = (productId: string) =>
+  glob({
+    pattern: '**/[^_]*.{md,mdx}',
+    base: `./src/content/${productId}`,
+    generateId: ({ entry }) => entry,
+  });
 
 const baseDocSchema = z.object({
   title: z.string().min(1, 'Title cannot be empty'),
@@ -10,21 +19,21 @@ const baseDocSchema = z.object({
 });
 
 const moatCollection = defineCollection({
-  type: 'content',
+  loader: docsLoader('moat'),
   schema: baseDocSchema.extend({
     // Moat-specific fields can go here
   }),
 });
 
 const keepCollection = defineCollection({
-  type: 'content',
+  loader: docsLoader('keep'),
   schema: baseDocSchema.extend({
     // Keep-specific fields can go here
   }),
 });
 
 const gatekeeperCollection = defineCollection({
-  type: 'content',
+  loader: docsLoader('gatekeeper'),
   schema: baseDocSchema.extend({
     // Gatekeeper-specific fields can go here
   }),

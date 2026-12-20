@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import DocsLayout from '../../../layouts/DocsLayout.astro';
 
 export const getStaticPaths = (async () => {
@@ -20,7 +20,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { doc, category } = Astro.props;
-const { Content, headings } = await doc.render();
+const { Content, headings } = await render(doc);
 const title = doc.data.title || doc.id;
 
 // Extract H2 headings for table of contents
