@@ -25,7 +25,6 @@
     "@astrojs/sitemap": "^3.7.8",
     "@vercel/og": "^1.4.0",
     "astro": "^7.5.2",
-    "astro-og-canvas": "^0.13.3",
     "autoprefixer": "^10.7.1",
     "postcss": "^8.5.35",
     "rehype-external-links": "^3.0.0",
