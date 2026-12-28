@@ -38,3 +38,7 @@ Colors are tokens with built-in dark values, defined in `tailwind.config.js` (`b
 Pushes to `main`, manual runs, and a daily schedule deploy to GitHub Pages (`.github/workflows/deploy.yml`). The schedule picks up doc changes in the product repos. CI uses the built-in `GH_TOKEN`, which is enough while the product repos are public.
 
 GitHub disables scheduled workflows after 60 days without activity in the repo. If deploys stop, check `gh workflow list --all` and re-enable with `gh workflow enable "Deploy to GitHub Pages"`.
+
+## License
+
+MIT. The sponsor logos in `src/assets/sponsors` stay under the terms of their owners, and the Noto Sans font in `src/assets/fonts` is under the SIL Open Font License 1.1.
